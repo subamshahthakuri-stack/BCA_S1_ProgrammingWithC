@@ -1,0 +1,44 @@
+//Write a C program to store and display temperature readings for a week (rows = days, columns = different times of the day) using a 2D array.
+
+#include <stdio.h>
+#include <conio.h>
+
+//lets assume we are taking 3 readings per day
+
+int main(){
+
+    float temperatures[7][3];  // 7 days, 3 readings per day
+    int i, j;
+    //int aR1,aR2,aR3;
+    float sR1=0,sR2=0,sR3=0;
+
+    // Input temperature readings
+    for(i = 0; i < 7; i++){
+        printf("Enter temperature readings for day %d:\n", i+1);
+        for(j = 0; j < 3; j++){
+            printf("Reading %d: ", j+1);
+            scanf("%f", &temperatures[i][j]);
+            if(j==0)
+            	sR1+=temperatures[i][j];
+            	else if(j==1)
+            		sR2+=temperatures[i][j];
+            		else
+            			sR3+=temperatures[i][j];
+        }
+    }
+
+    // Display temperature readings
+    printf("\nTemperature readings for the week:\n");
+    for(i = 0; i < 7; i++){
+        printf("Day %d: ", i+1);
+        for(j = 0; j < 3; j++){
+            printf("%.2f ", temperatures[i][j]);
+        }
+        printf("\n");
+    }
+    
+    printf("Average Temperature of the week:\n");
+    printf("%0.2f\t%0.2f\t%0.2f\n",sR1/7,sR2/7,sR3/7);
+
+    return 0;
+}
