@@ -1,0 +1,59 @@
+// Write a C program to implement a simple seat booking system in a theater using a 2D array.
+#include<stdio.h>
+#include<conio.h>
+
+int main(){
+
+    printf("Lets assume the dimension of the theater ROW 20 x COL 20\n");
+    char seats[20][20];
+    int i, j;
+
+    // Initialize all seats as available
+    for(i = 0; i < 20; i++){
+        for(j = 0; j < 20; j++){
+            seats[i][j] = 'A';  // A means available
+        }
+    }
+    // Display the seating arrangement
+    printf("Seating Arrangement:\n");
+    for(i = 0; i < 20; i++){
+        for(j = 0; j < 20; j++){
+            printf("%c ", seats[i][j]);
+        }
+        printf("\n");
+    }
+    //Booking some seats
+    char flag;
+    do{
+    int row, col;
+    flag='n';
+    printf("\nEnter ROW and COLUMN to book seats (0-19 for both):\n");
+    scanf("%d %d", &row, &col);
+
+    if(row >= 0 && row < 20 && col >= 0 && col < 20){
+        if(seats[row][col] == 'A'){
+            seats[row][col] = 'B';  // B means booked
+            printf("Seat booked successfully!\n");
+        } else {
+            printf("Sorry, this seat is already booked.\n");
+        }
+    } else {
+        printf("Invalid seat selection.\n");
+    }
+    fflush(stdin);    // ? not standard, undefined behavior
+    printf("Enter Y or y to book another seat? ");
+    flag=getch();
+	}while((flag=='Y')|| (flag=='y'));
+    // Display the seating arrangement
+    printf("Seating Arrangement:\n");
+    for(i = 0; i < 20; i++){
+        for(j = 0; j < 20; j++){
+            printf("%c ", seats[i][j]);
+        }
+        printf("\n");
+    }
+
+    getch();
+
+}
+
